@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070e1c">
+<title>KYRANOX∞ AI MUSIC STUDIO</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#070e1c;--gold:#e9c77e;--blue:#65d9ff;--line:#294966;--text:#edf5ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#123453 0%,#070e1c 52%);color:var(--text);font-family:Arial,sans-serif;padding-bottom:85px}
+header{text-align:center;padding:30px 18px 22px;border-bottom:1px solid #24415b}
+.emblem{width:100px;height:100px;margin:auto;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 30px #36bfff40;background:repeating-linear-gradient(90deg,transparent 0 24px,#e9c77e55 25px 27px)}
+.emblem span{font-size:45px;color:var(--gold);text-shadow:0 0 20px #e9c77e}
+h1{color:var(--gold);letter-spacing:4px;font-size:27px;margin:20px 0 6px}
+.subtitle{font-size:11px;letter-spacing:3px;color:var(--blue)}
+.handle{color:#a3b7cb;font-size:12px;margin-top:12px}
+main{max-width:850px;margin:auto;padding:24px 18px}
+.hero{text-align:center;padding:20px 0 35px}
+.hero h2{font-size:30px;line-height:1.3;color:var(--gold);font-weight:500}
+.hero p{color:#a9bfd2;line-height:1.7}
+.card{border:1px solid var(--line);border-radius:23px;background:linear-gradient(145deg,#15263c,#0a1426);padding:23px;margin-bottom:20px;box-shadow:0 10px 35px #0004}
+.card h3{color:var(--gold);margin-top:0}
+.card p{color:#9eb4c9;line-height:1.6}
+.goldbtn{width:100%;border:0;border-radius:14px;padding:17px;background:linear-gradient(100deg,#d5a655,#f6e4a5);color:#111;font-weight:bold;font-size:16px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{padding:20px 14px;min-height:130px;border:1px solid var(--line);border-radius:19px;background:#101e31;color:var(--text);text-align:left;cursor:pointer}
+.tile b{display:block;color:var(--gold);margin:12px 0 7px;font-size:16px}
+.tile small{color:#9db3c9;line-height:1.5}
+.symbol{font-size:25px;color:var(--blue)}
+.section-title{color:var(--gold);margin:28px 0 16px}
+label{display:block;color:#bad0e4;font-size:13px;margin:15px 0 7px}
+textarea,select,input{width:100%;border:1px solid #315477;border-radius:12px;background:#081525;color:white;padding:13px;font:inherit}
+textarea{min-height:95px;resize:vertical}
+.status{color:var(--blue);font-size:13px;margin-top:15px;line-height:1.6}
+.view{display:none}
+.view.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#080f1e;border-top:1px solid #2b4965;padding:12px 4px 20px}
+nav button{border:0;background:none;color:#a4b7ca;font-size:12px;cursor:pointer}
+nav button.active{color:var(--gold)}
+footer{text-align:center;color:#7890a5;font-size:11px;padding:25px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="emblem"><span>∞</span></div>
+<h1>KYRANOX∞</h1>
+<div class="subtitle">AI MUSIC STUDIO · KYRGYZSTAN</div>
+<div class="handle">@mr.bakyt_89</div>
+</header>
+<main>
+<section id="home" class="view active">
+<div class="hero">
+<div class="subtitle">KYRGYZ ETHNO × FUTURE SOUND</div>
+<h2>Кыргыздын руху.<br>Келечектин үнү.</h2>
+<p>Улуттук музыкалык мурасты жаңы технология менен айкалыштырган чыгармачыл студия.</p>
+</div>
+<div class="card">
+<h3>✦ Студияга кош келиңиз</h3>
+<p>Өз обонуңузду, текстиңизди жана музыкалык идеяңызды даярдаңыз.</p>
+<button class="goldbtn" onclick="show('create')">♫ Музыка жаратуу</button>
+</div>
+<h3 class="section-title">Чыгармачылык лабораториясы</h3>
+<div class="grid">
+<button class="tile" onclick="show('create')"><span class="symbol">♫</span><b>Музыка жаратуу</b><small>Идея жана стиль</small></button>
+<button class="tile" onclick="show('arrange')"><span class="symbol">◈</span><b>Аранжировка</b><small>Этно жана электрондук үн</small></button>
+<button class="tile" onclick="show('vocal')"><span class="symbol">♬</span><b>Вокал</b><small>Үн параметрлери</small></button>
+<button class="tile" onclick="show('projects')"><span class="symbol">▤</span><b>Долбоорлор</b><small>Сакталган идеялар</small></button>
+</div>
+</section>
+<section id="create" class="view">
+<h2 class="section-title">♫ Музыка жаратуу</h2>
+<div class="card">
+<label>Ырдын аталышы</label>
+<input id="song" placeholder="Ырдын атын жазыңыз">
+<label>Ырдын тексти же идеясы</label>
+<textarea id="lyrics" placeholder="Текст же музыкалык идея..."></textarea>
+<label>Музыкалык стиль</label>
+<select id="style">
+<option>Кыргыз этно × Future</option>
+<option>Epic Ethno</option>
+<option>Dark Phonk</option>
+<option>Lezginka Fusion</option>
+<option>Eastern Dance</option>
+<option>Festival EDM</option>
+</select>
+<button class="goldbtn" style="margin-top:20px" onclick="saveProject()">✦ Долбоорду сактоо</button>
+<p class="status">AI музыка генерациясы API туташтырылганда иштейт. Азыр идеяңызды сактай аласыз.</p>
+</div>
+</section>
+<section id="arrange" class="view">
+<h2 class="section-title">◈ Аранжировка</h2>
+<div class="card">
+<h3>Этно аспаптар</h3>
+<p>Комуз · Темир комуз · Чоор · Сыбызгы · Добулбас · Дутар · Тар · Саз</p>
+<label>Үн багыты</label>
+<select><option>Күчтүү этно-фьюжн</option><option>Кинематографиялык эпик</option><option>Заманбап чыгыш бийи</option></select>
+<p class="status">Бул бөлүмдүн үн иштетүү функциялары кийинки этапта кошулат.</p>
+</div>
+</section>
+<section id="vocal" class="view">
+<h2 class="section-title">♬ Вокал студиясы</h2>
+<div class="card">
+<label>Вокалдын түрү</label>
+<select><option>Эркек баритон</option><option>Эркек тенор</option><option>Аял вокалы</option><option>Аспаптык музыка</option></select>
+<label>Аткаруу стили</label>
+<select><option>Кыргызча так, акцентсиз</option><option>Фальцет жана мелизма</option><option>Эпикалык вокал</option></select>
+<p class="status">Вокал генерациясы азырынча прототип режиминде.</p>
+</div>
+</section>
+<section id="projects" class="view">
+<h2 class="section-title">▤ Менин долбоорлорум</h2>
+<div class="card" id="projectList"><p>Азырынча долбоор жок.</p></div>
+</section>
+</main>
+<footer>KYRANOX∞ · MADE IN KYRGYZSTAN · @mr.bakyt_89</footer>
+<nav>
+<button onclick="show('home')" id="nav-home" class="active">⌂<br>Башкы</button>
+<button onclick="show('create')" id="nav-create">♫<br>Жаратуу</button>
+<button onclick="show('arrange')" id="nav-arrange">◈<br>Аранжировка</button>
+<button onclick="show('vocal')" id="nav-vocal">♬<br>Вокал</button>
+<button onclick="show('projects')" id="nav-projects">▤<br>Долбоорлор</button>
+</nav>
+<script>
+function show(id){
+    document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(e=>e.classList.remove('active'));
+    document.getElementById('nav-'+id).classList.add('active');
+    window.scrollTo(0,0);
+    if(id==='projects')renderProjects();
+}
+function saveProject(){
+    const title=document.getElementById('song').value.trim();
+    const lyrics=document.getElementById('lyrics').value.trim();
+    if(!title){alert('Ырдын атын жазыңыз');return}
+    try{
+        const projects=JSON.parse(localStorage.getItem('kyranox-projects')||'[]');
+        projects.unshift({title,lyrics,style:document.getElementById('style').value});
+        localStorage.setItem('kyranox-projects',JSON.stringify(projects));
+        alert('Долбоор сакталды!');
+        show('projects');
+    }catch(e){alert('Сактоого мүмкүн болгон жок')}
+}
+function renderProjects(){
+    const projects=JSON.parse(localStorage.getItem('kyranox-projects')||'[]');
+    const list=document.getElementById('projectList');
+    list.replaceChildren();
+    if(!projects.length){list.textContent='Азырынча долбоор жок.';return}
+    projects.forEach(p=>{
+        const box=document.createElement('div');
+        box.style.padding='12px 0';
+        box.style.borderBottom='1px solid #294966';
+        const title=document.createElement('h3');
+        title.textContent=p.title;
+        const detail=document.createElement('p');
+        detail.textContent=p.style+' · '+(p.lyrics||'Текст жок');
+        box.append(title,detail);
+        list.append(box);
+});
+}
+</script>
+</body>
+</html>
+
+    }
+}
