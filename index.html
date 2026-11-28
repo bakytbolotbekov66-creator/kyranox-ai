@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="KYRANOX AI Music Studio — Kyrgyz sound, future music.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>KYRANOX∞ AI MUSIC STUDIO</title>
+<style>
+:root{--bg:#080b12;--panel:#111824;--panel2:#151f2d;--gold:#d7b46a;--cyan:#43d9d0;--muted:#93a0b2;--line:#263246}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17303c 0%,#080b12 55%);color:#f4f5f7;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080b12ed;backdrop-filter:blur(12px);z-index:3}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border:1px solid var(--gold);border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:22px;font-weight:800;box-shadow:0 0 22px #d7b46a22}
+h1{font-size:17px;letter-spacing:2px;margin:0;color:var(--gold)}.sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+main{max-width:760px;margin:auto;padding:18px 16px 100px}.hero{padding:22px 4px 18px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px}.hero h2{font-size:30px;line-height:1.08;margin:10px 0;background:linear-gradient(100deg,#fff,var(--gold),var(--cyan));-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0}
+.card{background:linear-gradient(145deg,#151f2d,#0d131d);border:1px solid var(--line);border-radius:19px;padding:17px;margin:14px 0;box-shadow:0 12px 30px #0004}.section-title{font-size:14px;color:var(--gold);letter-spacing:1px;margin:0 0 14px}
+label{display:block;color:#c6d0dc;font-size:12px;margin:12px 0 7px}textarea,select,input{width:100%;border:1px solid #334258;background:#090f18;color:#f4f5f7;border-radius:12px;padding:13px;font:inherit;font-size:14px;outline:none}textarea{min-height:90px;resize:vertical}select{appearance:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #34465b;background:#0b121c;color:#cbd5e1;border-radius:999px;padding:8px 11px;font-size:12px}.chip.active{border-color:var(--cyan);color:var(--cyan);background:#123033}
+button{border:0;border-radius:13px;padding:14px 16px;font-weight:700;font-size:14px;cursor:pointer}.primary{width:100%;margin-top:16px;background:linear-gradient(100deg,var(--gold),#f1d99c);color:#111}.secondary{background:#1b2938;color:var(--cyan);border:1px solid #2f5960}
+.notice{color:var(--muted);font-size:11px;line-height:1.5;margin-top:10px}.result{display:none;border:1px solid #35645e;background:#10221f;padding:14px;border-radius:13px;margin-top:14px;color:#c8fff3;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#080b12f2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:none;color:var(--muted);padding:8px 5px;font-size:11px}nav button span{display:block;font-size:18px;margin-bottom:3px}nav button.active{color:var(--gold)}
+.view{display:none}.view.active{display:block}
+.install{display:none;width:100%;margin-top:10px;background:#123033;color:var(--cyan);border:1px solid #2e6965}
+@media(min-width:650px){main{padding-top:28px}.hero h2{font-size:42px}.card{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">K∞</div><div><h1>KYRANOX∞</h1><div class="sub">AI MUSIC STUDIO · KYRGYZSTAN</div></div></div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="eyebrow">MADE IN KYRGYZSTAN · FOR THE WORLD</div><h2>Кыргыздын руху.<br>Келечектин үнү.</h2><p>Этно үндөр менен келечектин музыкасын жарата турган чыгармачыл мейкиндик.</p></div>
+<div class="card"><h3 class="section-title">СТУДИЯГА КОШ КЕЛДИҢ</h3><p style="color:var(--muted);font-size:13px;line-height:1.6">Бул KYRANOX AI'дын биринчи акысыз прототиби. Азыр интерфейс жана башкаруу элементтери иштейт; чыныгы AI музыка генерациясы кийин API туташканда кошулат.</p><button class="primary" onclick="showView('create')">♫ МУЗЫКА ЖАРАТУУ</button><button class="install" id="installBtn">＋ Телефонго орнотуу</button></div>
+<div class="grid"><div class="card"><div style="font-size:24px">🪕</div><b>Ethnic Sound</b><div class="notice">Кыргыз жана чыгыш аспаптары</div></div><div class="card"><div style="font-size:24px">〰</div><b>Future Studio</b><div class="notice">Жаңы үндөрдүн лабораториясы</div></div></div>
+</section>
+<section id="create" class="view">
+<div class="hero"><div class="eyebrow">AI CREATION LAB</div><h2>Музыка жаратуу</h2><p>Өзүңдүн музыкалык идеяңды сүрөттөп бер.</p></div>
+<div class="card">
+<h3 class="section-title">TRACK SETTINGS</h3>
+<label>Ырдын идеясы / Description</label><textarea id="idea" placeholder="Мисалы: күчтүү кыргыз этно EDM, дутар, сыбызгы жана терең суб-басс..."></textarea>
+<label>Lyrics / Текст (милдеттүү эмес)</label><textarea placeholder="Ырдын сөздөрүн бул жерге жаз..."></textarea>
+<div class="grid"><div><label>Жанр</label><select><option>Kyrgyz Ethno EDM</option><option>Eastern Dance</option><option>Lezginka</option><option>Trap / Phonk</option><option>Cinematic Ethno</option><option>World Fusion</option></select></div><div><label>Темп (BPM)</label><input type="number" value="128" min="60" max="200"></div></div>
+<label>Аспаптар</label><div class="chips" id="instruments"><button class="chip active">Комуз</button><button class="chip active">Дутар</button><button class="chip">Саз</button><button class="chip">Тар</button><button class="chip">Сыбызгы</button><button class="chip">Чоор</button><button class="chip">Темир комуз</button><button class="chip">Дойра</button><button class="chip">Добулбас</button></div>
+<label>Вокал</label><select><option>Instrumental / Вокалсыз</option><option>Kyrgyz male vocal</option><option>Kyrgyz female vocal</option><option>Choir / Хор</option></select>
+<label>Узактыгы</label><select><option>1 мүнөт — Demo</option><option>2 мүнөт</option><option>3 мүнөт</option><option>5 мүнөт</option></select>
+<button class="primary" onclick="demoGenerate()">✦ GENERATE MUSIC</button><div class="result" id="result">Демо режим: тапшырма даярдалды. Чыныгы музыка жаратуу үчүн кийинки этапта AI моделин туташтырабыз.</div>
+<div class="notice">Азырынча бул баскыч музыка файлын чыгарбайт — бул интерфейстин демо функциясы.</div>
+</div>
+</section>
+<section id="library" class="view"><div class="hero"><div class="eyebrow">YOUR WORKSPACE</div><h2>My Music</h2><p>Кийин жаралган тректер ушул жерде сакталат.</p></div><div class="card"><h3 class="section-title">TRACK LIBRARY</h3><p class="notice">Азырынча тректер жок. Биринчи композицияңды жаратууга даярбыз.</p></div></section>
+<section id="explore" class="view"><div class="hero"><div class="eyebrow">DISCOVER</div><h2>Explore</h2><p>Кыргыз этносу, чыгыш музыкасы жана жаңы эксперименттер.</p></div><div class="card"><h3 class="section-title">COMING SOON</h3><p class="notice">Музыкалык коомчулук жана даяр үлгүлөр кийинки версияларда кошулат.</p></div></section>
+<section id="profile" class="view"><div class="hero"><div class="eyebrow">ACCOUNT</div><h2>Profile</h2></div><div class="card"><h3 class="section-title">KYRANOX CREATOR</h3><p class="notice">Биринчи прототип · Free Demo</p></div></section>
+</main>
+<nav><button class="active" onclick="showView('home',this)"><span>⌂</span>Башкы</button><button onclick="showView('create',this)"><span>♫</span>Create</button><button onclick="showView('library',this)"><span>▤</span>My Music</button><button onclick="showView('explore',this)"><span>◎</span>Explore</button><button onclick="showView('profile',this)"><span>◉</span>Profile</button></nav>
+<script>
+function showView(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{const b=[...document.querySelectorAll('nav button')].find(x=>x.getAttribute('onclick').includes("'"+id+"'"));if(b)b.classList.add('active')}window.scrollTo(0,0)}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('active')));
+function demoGenerate(){document.getElementById('result').style.display='block'}
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block'});
+document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt=null});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
